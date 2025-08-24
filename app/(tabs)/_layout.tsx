@@ -1,43 +1,76 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-import { Platform } from 'react-native';
-
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+import CartLogo from "@/IconsSVGs/CartLogo";
+import CartLogoOutline from "@/IconsSVGs/CartLogoOutline";
+import HomeLogo from "@/IconsSVGs/HomeLogo";
+import HomeLogoOutline from "@/IconsSVGs/HomeLogoOuline";
+import ProfileLogo from "@/IconsSVGs/ProfileLogo";
+import ProfileLogoOutline from "@/IconsSVGs/ProfileLogoOutline";
+import Store from "@/IconsSVGs/StoreLogo";
+import StoreOutline from "@/IconsSVGs/StoreLogoOutline";
+import { Tabs } from "expo-router";
+import { Text } from "react-native"; // Don't forget this import!
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-        tabBarBackground: TabBarBackground,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: 'absolute',
-          },
-          default: {},
-        }),
-      }}>
+        tabBarStyle: {
+          backgroundColor: "#fff",
+          height: 90,
+          paddingTop: 10,
+          
+        },
+      }}
+    >
       <Tabs.Screen
-        name="index"
+        name="Home"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          headerShown: false,
+          tabBarIcon: ({ focused }) =>
+            focused ? <HomeLogo /> : <HomeLogoOutline />,
+          tabBarLabel: ({ focused }) => (
+            <Text style={{ color: focused ? "#05B251" : "#A9ABAD", fontSize: 12 }}>
+              Home
+            </Text>
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="Cart"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          headerShown: false,
+          tabBarIcon: ({ focused }) =>
+            focused ? <Store /> : <StoreOutline />,
+          tabBarLabel: ({ focused }) => (
+            <Text style={{ color: focused ? "#05B251" : "#A9ABAD", fontSize: 12 }}>
+              Services
+            </Text>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="Profile"
+        options={{
+          headerShown: false,
+          tabBarIcon: ({ focused }) =>
+            focused ? <CartLogo /> : <CartLogoOutline />,
+          tabBarLabel: ({ focused }) => (
+            <Text style={{ color: focused ? "#05B251" : "#A9ABAD", fontSize: 12 }}>
+              Cart
+            </Text>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="Services"
+        options={{
+          headerShown: false,
+          tabBarIcon: ({ focused }) =>
+            focused ? <ProfileLogo /> : <ProfileLogoOutline />,
+          tabBarLabel: ({ focused }) => (
+            <Text style={{ color: focused ? "#05B251" : "#A9ABAD", fontSize: 12 }}>
+              Profile
+            </Text>
+          ),
         }}
       />
     </Tabs>
